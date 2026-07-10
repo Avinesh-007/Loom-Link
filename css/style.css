@@ -1,0 +1,190 @@
+/* LoomLink Premium Custom Stylesheets */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-indigo: #1E3A5F;
+  --cream-bg: #FAF7F0;
+  --saffron-accent: #E67E22;
+  --forest-green: #2E8B57;
+  --white: #FFFFFF;
+  --charcoal-gray: #2C3E50;
+  --light-gray: #F5F5F5;
+  --md3-elevation-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30);
+  --md3-elevation-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30);
+  --md3-elevation-3: 0px 1px 3px 0px rgba(0,0,0,0.1), 0px 4px 8px 3px rgba(0,0,0,0.15);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--cream-bg);
+  color: var(--charcoal-gray);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-indigo);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--saffron-accent);
+}
+
+/* Material Design 3 Utility Classes */
+.bg-cream {
+  background-color: var(--cream-bg);
+}
+.bg-indigo-custom {
+  background-color: var(--primary-indigo);
+}
+.text-indigo-custom {
+  color: var(--primary-indigo);
+}
+.text-saffron {
+  color: var(--saffron-accent);
+}
+.bg-saffron {
+  background-color: var(--saffron-accent);
+}
+.bg-forest {
+  background-color: var(--forest-green);
+}
+.text-forest {
+  color: var(--forest-green);
+}
+
+.md-shadow-1 {
+  box-shadow: var(--md3-elevation-1);
+}
+.md-shadow-2 {
+  box-shadow: var(--md3-elevation-2);
+}
+.md-shadow-3 {
+  box-shadow: var(--md3-elevation-3);
+}
+
+/* Animated Scanner Laser */
+.scanner-container {
+  position: relative;
+  overflow: hidden;
+  border: 4px solid var(--primary-indigo);
+  border-radius: 24px;
+}
+
+.scanner-laser {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, transparent, var(--saffron-accent), transparent);
+  box-shadow: 0 0 15px 4px var(--saffron-accent);
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  0% {
+    top: 0%;
+  }
+  50% {
+    top: 100%;
+  }
+  100% {
+    top: 0%;
+  }
+}
+
+/* Card Hover Interactions */
+.hover-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--md3-elevation-3);
+}
+
+/* Hero Badge Glow */
+.glow-badge {
+  box-shadow: 0 0 15px rgba(230, 126, 34, 0.4);
+  animation: pulse-glow 2s infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 10px rgba(230, 126, 34, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 25px rgba(230, 126, 34, 0.7);
+  }
+}
+
+/* Subtle Thread Pattern for Indian Handloom Aesthetic */
+.handloom-pattern {
+  background-image: radial-gradient(#1e3a5f 0.5px, transparent 0.5px), radial-gradient(#1e3a5f 0.5px, #FAF7F0 0.5px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  opacity: 0.04;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Hero Thread Curve Graphics */
+.thread-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 4s ease-out forwards infinite;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Active Nav Pill styling */
+.nav-pill {
+  position: relative;
+}
+.nav-pill.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 4px;
+  background-color: var(--saffron-accent);
+  border-radius: 2px;
+}
+
+/* Shimmer animation for loading states */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-bg {
+  background: linear-gradient(90deg, #F5F5F5 25%, #EAEAEA 50%, #F5F5F5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Blockchain hash pulse */
+.blockchain-ledger-box {
+  border: 1px dashed var(--forest-green);
+  background-color: rgba(46, 139, 87, 0.05);
+}

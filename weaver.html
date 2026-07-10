@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoomLink – Weaver Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-cream min-h-screen flex flex-col justify-between">
+  <div id="weaver-page-indicator" class="hidden"></div>
+  <div class="handloom-pattern"></div>
+
+  <!-- Header -->
+  <header class="bg-[#1E3A5F] text-white sticky top-0 z-50 md-shadow-2" id="global-header"></header>
+
+  <!-- Weaver Profile Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 relative z-10 space-y-8">
+    
+    <!-- Top Back Navigation -->
+    <a href="dashboard.html" class="inline-flex items-center space-x-2 text-xs font-bold text-[#1E3A5F] hover:text-[#E67E22] transition-colors bg-white px-4 py-2 rounded-full border border-stone-150 md-shadow-1">
+      <i class="w-4 h-4" data-lucide="arrow-left"></i>
+      <span>Back to Dashboard</span>
+    </a>
+
+    <!-- Profile card -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 md-shadow-2 border border-stone-150 relative overflow-hidden">
+      <!-- Saffron Accent Motif bar -->
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#E67E22]"></div>
+
+      <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+        
+        <!-- Photo and rating column -->
+        <div class="flex flex-col items-center shrink-0 space-y-3">
+          <img id="weav-photo" src="" alt="" class="w-40 h-40 rounded-full object-cover border-4 border-[#1E3A5F] md-shadow-2">
+          
+          <div class="bg-amber-50 px-4 py-1.5 rounded-full border border-amber-200 text-[#E67E22] font-bold text-sm flex items-center shadow-sm">
+            <span id="weav-rating" class="mr-1">★ --</span>
+            <span class="text-stone-300 mx-1">|</span>
+            <span class="text-xs text-stone-500 font-medium">Verified Weaver</span>
+          </div>
+        </div>
+
+        <!-- Bio Details column -->
+        <div class="flex-1 space-y-4 text-center md:text-left">
+          <div>
+            <span class="text-[10px] bg-emerald-50 text-[#2E8B57] font-extrabold px-3 py-1 rounded-full border border-emerald-100 uppercase tracking-widest">MINISTRY-VERIFIED COOPERATIVE MEMBER</span>
+            <h1 id="weav-name" class="text-3xl font-extrabold text-[#1E3A5F] mt-2 tracking-tight">Weaver Name</h1>
+            <p id="weav-location" class="text-xs text-stone-500 flex items-center justify-center md:justify-start mt-1">
+              <i class="w-3.5 h-3.5 text-[#E67E22] mr-1" data-lucide="map-pin"></i> Village Location, India
+            </p>
+          </div>
+
+          <!-- Quick Metrics -->
+          <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto md:mx-0">
+            <div class="bg-stone-50 p-3 rounded-2xl border border-stone-100">
+              <span class="text-[10px] text-stone-400 font-bold block uppercase tracking-wider">Years of Experience</span>
+              <span id="weav-experience" class="font-extrabold text-[#1E3A5F] text-base">-- Years</span>
+            </div>
+            <div class="bg-stone-50 p-3 rounded-2xl border border-stone-100">
+              <span class="text-[10px] text-stone-400 font-bold block uppercase tracking-wider">Livelihood Grade</span>
+              <span class="font-extrabold text-[#2E8B57] text-base">A+ Fair Trade</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="font-bold text-sm text-[#1E3A5F] border-b border-stone-100 pb-1 flex items-center justify-center md:justify-start">
+              <i class="w-4 h-4 mr-2 text-[#E67E22]" data-lucide="book-open"></i> Artisan Biography & Heritage
+            </h3>
+            <p id="weav-bio" class="text-xs text-stone-600 leading-relaxed text-justify md:text-left">
+              Weaver detailed biography.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Other Masterpieces Handloomed by Weaver -->
+    <div class="space-y-4">
+      <h3 class="font-extrabold text-xl text-[#1E3A5F] flex items-center">
+        <i class="w-5 h-5 text-[#E67E22] mr-2" data-lucide="brush"></i> Masterpieces by this Weaver
+      </h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="weaver-products-grid">
+        <!-- Dyn products loaded by js/app.js -->
+        <div class="shimmer-bg h-24 rounded-3xl col-span-full"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-500 py-6 text-center text-xs border-t border-stone-800 mt-12">
+    <p>&copy; 2026 LoomLink Hackathon Prototype. Secured using Polygon Proof-of-Heritage guidelines.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

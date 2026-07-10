@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoomLink – Authentic Masterwork Specifications</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-cream min-h-screen flex flex-col justify-between">
+  <div id="product-details-page-indicator" class="hidden"></div>
+  <div class="handloom-pattern"></div>
+
+  <!-- Header -->
+  <header class="bg-[#1E3A5F] text-white sticky top-0 z-50 md-shadow-2" id="global-header"></header>
+
+  <!-- Product Details Main Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 relative z-10 space-y-8">
+    
+    <!-- Top Back Navigation -->
+    <a href="products.html" class="inline-flex items-center space-x-2 text-xs font-bold text-[#1E3A5F] hover:text-[#E67E22] transition-colors bg-white px-4 py-2 rounded-full border border-stone-150 md-shadow-1">
+      <i class="w-4 h-4" data-lucide="arrow-left"></i>
+      <span>Back to Products Registry</span>
+    </a>
+
+    <!-- Big Product Details Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Column: Large Image (5 cols) -->
+      <div class="lg:col-span-5 bg-white rounded-3xl p-4 md-shadow-2 border border-stone-150 space-y-4">
+        <div class="relative w-full h-[400px] rounded-2xl overflow-hidden bg-stone-100 shadow-inner">
+          <img id="det-image" src="" alt="" class="w-full h-full object-cover">
+          <div class="absolute bottom-3 left-3 bg-[#E67E22] text-white font-bold text-xs px-3 py-1 rounded-full shadow-md flex items-center">
+            <i class="w-3.5 h-3.5 mr-1" data-lucide="shield-check"></i> 100% Genuine Handloom
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Info & Actions (7 cols) -->
+      <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 md-shadow-2 border border-stone-150 space-y-6">
+        
+        <!-- Header Info -->
+        <div class="space-y-2 border-b border-stone-100 pb-4">
+          <div class="flex items-center space-x-2">
+            <span id="det-weave-badge" class="px-3 py-1 rounded-full bg-[#1E3A5F] text-white text-[10px] font-bold tracking-widest uppercase shadow-sm">Weave style</span>
+            <span id="det-origin" class="text-xs font-semibold text-[#E67E22] flex items-center">
+              <!-- Injected location -->
+            </span>
+          </div>
+          <h1 id="det-name" class="text-3xl font-extrabold text-[#1E3A5F] tracking-tight leading-tight">Product Name</h1>
+          <p id="det-tagline" class="text-sm text-stone-500 italic font-medium leading-relaxed">Product tagline</p>
+        </div>
+
+        <!-- Interactive Actions Bar -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button id="det-passport-btn" class="flex-1 py-4 bg-[#E67E22] hover:bg-[#d35400] text-white rounded-full font-bold text-sm md-shadow-1 hover:scale-[1.01] transition-all flex items-center justify-center space-x-2">
+            <i class="w-5 h-5" data-lucide="qr-code"></i>
+            <span>Verify Digital Passport</span>
+          </button>
+          
+          <button id="det-weaver-btn" class="flex-1 py-4 bg-[#FAF7F0] hover:bg-[#1E3A5F] hover:text-white text-[#1E3A5F] rounded-full font-bold text-sm border border-[#1E3A5F]/15 transition-all flex items-center justify-center space-x-2">
+            <i class="w-5 h-5" data-lucide="users"></i>
+            <span>Meet the Weaver</span>
+          </button>
+        </div>
+
+        <!-- Quick Specifications list -->
+        <div class="space-y-3">
+          <h3 class="font-bold text-sm text-[#1E3A5F] uppercase tracking-wider flex items-center">
+            <i class="w-4 h-4 mr-1 text-[#E67E22]" data-lucide="info"></i> Quick Specs
+          </h3>
+          <div class="grid grid-cols-2 gap-4 text-xs">
+            <div class="p-3 bg-stone-50 rounded-2xl border border-stone-100">
+              <span class="text-stone-400 font-medium block">Base Fiber</span>
+              <span id="det-material" class="font-bold text-stone-800 block mt-0.5">--</span>
+            </div>
+            <div class="p-3 bg-stone-50 rounded-2xl border border-stone-100">
+              <span class="text-stone-400 font-medium block">Weaving Technique</span>
+              <span id="det-technique" class="font-bold text-stone-800 block mt-0.5">--</span>
+            </div>
+            <div class="p-3 bg-stone-50 rounded-2xl border border-stone-100">
+              <span class="text-stone-400 font-medium block">Date Completed</span>
+              <span id="det-production-date" class="font-bold text-stone-800 block mt-0.5">--</span>
+            </div>
+            <div class="p-3 bg-stone-50 rounded-2xl border border-stone-100">
+              <span class="text-stone-400 font-medium block">GI Certificate</span>
+              <span id="det-gi-tag" class="font-bold text-[#E67E22] block mt-0.5">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Sustainability Meter -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-sm text-[#1E3A5F] uppercase tracking-wider flex items-center">
+              <i class="w-4 h-4 mr-1 text-emerald-600" data-lucide="sprout"></i> Eco Sustainability Index
+            </h3>
+            <span id="det-sustainability-score" class="font-extrabold text-xs text-[#2E8B57]">--%</span>
+          </div>
+          <div class="w-full bg-stone-100 h-2.5 rounded-full overflow-hidden shadow-inner">
+            <div id="det-sustainability-score-bar" class="bg-gradient-to-r from-orange-400 to-[#2E8B57] h-full transition-all duration-1000" style="width: 0%"></div>
+          </div>
+          <p class="text-[10px] text-stone-400 leading-relaxed">
+            Carbon equivalent comparison based on water-harvested handloom pitlooms compared directly to mass powerlooms.
+          </p>
+        </div>
+
+        <!-- Saree Narrative & Story -->
+        <div class="space-y-2">
+          <h3 class="font-bold text-sm text-[#1E3A5F] uppercase tracking-wider flex items-center">
+            <i class="w-4 h-4 mr-1 text-[#E67E22]" data-lucide="book-open"></i> Saree Origin Story
+          </h3>
+          <p id="det-story" class="text-xs text-stone-600 leading-relaxed text-justify">
+            Detailed saree biography.
+          </p>
+        </div>
+
+        <!-- Care Instructions -->
+        <div class="p-4 bg-orange-50/40 border border-orange-100 rounded-2xl space-y-1">
+          <h4 class="font-bold text-xs text-[#E67E22] flex items-center">
+            <i class="w-3.5 h-3.5 mr-1" data-lucide="shield-alert"></i> Traditional Care Guidelines
+          </h4>
+          <p id="det-care" class="text-[11px] text-stone-600 leading-relaxed">
+            Washing parameters.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Meet the Creator detail block -->
+    <section class="bg-white rounded-3xl p-6 md-shadow-2 border border-stone-150 space-y-4">
+      <h3 class="font-extrabold text-lg text-[#1E3A5F] border-b border-stone-100 pb-2 flex items-center">
+        <i class="w-5 h-5 text-[#E67E22] mr-2" data-lucide="user-check"></i> Master Artisan Creator
+      </h3>
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+        <img id="det-weaver-photo" src="" alt="" class="w-20 h-20 rounded-full object-cover border-2 border-[#1E3A5F] shadow-sm shrink-0">
+        <div class="flex-1 space-y-2 text-center sm:text-left">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h4 id="det-weaver-name" class="font-extrabold text-[#1E3A5F] text-base leading-none">Weaver Name</h4>
+              <p id="det-weaver-loc" class="text-xs text-stone-500 mt-1">Village Location</p>
+            </div>
+            <span id="det-weaver-exp" class="text-xs font-semibold text-[#E67E22]">Experience years</span>
+          </div>
+          <p id="det-weaver-bio" class="text-xs text-stone-600 leading-relaxed text-justify sm:text-left">
+            Weaver's summary bio.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-500 py-6 text-center text-xs border-t border-stone-800 mt-12">
+    <p>&copy; 2026 LoomLink Hackathon Prototype. Secured using Polygon Proof-of-Heritage guidelines.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

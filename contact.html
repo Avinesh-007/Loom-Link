@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoomLink – Contact Cooperative Helpdesk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-cream min-h-screen flex flex-col justify-between">
+  <div class="handloom-pattern"></div>
+
+  <!-- Header -->
+  <header class="bg-[#1E3A5F] text-white sticky top-0 z-50 md-shadow-2" id="global-header"></header>
+
+  <!-- Contact main container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 relative z-10 space-y-8">
+    
+    <div class="text-center space-y-2 max-w-xl mx-auto py-4">
+      <span class="text-xs font-extrabold text-[#E67E22] tracking-widest uppercase">GET IN TOUCH</span>
+      <h1 class="text-3xl font-extrabold text-[#1E3A5F]">Artisan Support Helpline</h1>
+      <p class="text-xs text-stone-500 leading-relaxed">
+        Have questions regarding GI tag verification, micro-thread label registration, or fair trade audit receipts? Contact our central administrative cooperative team.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Contact Form Left (7 cols) -->
+      <form onsubmit="event.preventDefault(); alert('Message successfully sent to the LoomLink Administrative Desk!')" class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl md-shadow-2 border border-stone-150 space-y-4">
+        <h3 class="font-bold text-lg text-[#1E3A5F] border-b border-stone-100 pb-2">Send Administrative Inquiry</h3>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col space-y-1">
+            <label class="text-xs font-semibold text-stone-500">Your Full Name</label>
+            <input type="text" required placeholder="e.g., Ramesh Krishnan" class="px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium focus:outline-none focus:border-[#E67E22]">
+          </div>
+          <div class="flex flex-col space-y-1">
+            <label class="text-xs font-semibold text-stone-500">Email Address</label>
+            <input type="email" required placeholder="e.g., ramesh@coop.in" class="px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium focus:outline-none focus:border-[#E67E22]">
+          </div>
+        </div>
+
+        <div class="flex flex-col space-y-1">
+          <label class="text-xs font-semibold text-stone-500">Subject Category</label>
+          <select required class="px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium focus:outline-none focus:border-[#E67E22] appearance-none cursor-pointer">
+            <option value="GI tag verification">Geographic Indication (GI) tag verification</option>
+            <option value="label registration">Requesting security labels</option>
+            <option value="blockchain verification">Blockchain ledger audit trail</option>
+            <option value="General support">General cooperative support</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col space-y-1">
+          <label class="text-xs font-semibold text-stone-500">Detailed Message</label>
+          <textarea required rows="4" placeholder="Enter full details of your enquiry..." class="px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium focus:outline-none focus:border-[#E67E22]"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 bg-[#E67E22] hover:bg-[#d35400] text-white rounded-full font-bold text-xs uppercase tracking-wider transition-all md-shadow-1">
+          Submit Message
+        </button>
+      </form>
+
+      <!-- Office Coordinates Right (5 cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <div class="bg-white p-6 rounded-3xl md-shadow-2 border border-stone-150 space-y-4">
+          <h3 class="font-bold text-lg text-[#1E3A5F] border-b border-stone-100 pb-2">National HQ Office</h3>
+          
+          <div class="space-y-4 text-xs text-stone-600">
+            <div class="flex items-start space-x-3">
+              <i class="w-4 h-4 text-[#E67E22] shrink-0 mt-0.5" data-lucide="map-pin"></i>
+              <p>
+                <strong>Weavers Cooperative Guild Admin Block</strong><br>
+                NH-16 Hyderabad highway, Pochampally Rural Ward,<br>
+                Yadadri Bhuvanagiri, Telangana - 508284
+              </p>
+            </div>
+            <div class="flex items-start space-x-3">
+              <i class="w-4 h-4 text-[#E67E22] shrink-0 mt-0.5" data-lucide="phone"></i>
+              <p>
+                <strong>Hotline:</strong> +91 40 2842 9042<br>
+                <strong>Artisan Helpdesk:</strong> Toll-Free 1800-425-904
+              </p>
+            </div>
+            <div class="flex items-start space-x-3">
+              <i class="w-4 h-4 text-[#E67E22] shrink-0 mt-0.5" data-lucide="mail"></i>
+              <p>
+                <strong>Cooperative Admin Email:</strong><br>
+                support@loomlink.org
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-[#1E3A5F] to-[#14263F] text-stone-200 p-6 rounded-3xl border border-white/5 space-y-3">
+          <h4 class="font-bold text-sm text-white">Artisan Network Status</h4>
+          <p class="text-[11px] leading-relaxed">
+            All 8 primary state cooperative zones (Telangana, Uttar Pradesh, Tamil Nadu, West Bengal, Jammu & Kashmir, Gujarat, Odisha, and Madhya Pradesh) are fully synchronized with our digital passport register.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-500 py-6 text-center text-xs border-t border-stone-800 mt-12">
+    <p>&copy; 2026 LoomLink Hackathon Prototype. Secured using Polygon Proof-of-Heritage guidelines.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

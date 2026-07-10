@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoomLink Scanner – Optical Heritage Verification</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-cream min-h-screen flex flex-col justify-between">
+  <div id="scanner-page-indicator" class="hidden"></div>
+  <div class="handloom-pattern"></div>
+
+  <!-- Header -->
+  <header class="bg-[#1E3A5F] text-white sticky top-0 z-50 md-shadow-2" id="global-header"></header>
+
+  <!-- Scanner Main Area -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 flex flex-col items-center justify-center relative z-10 space-y-6">
+    
+    <div class="text-center space-y-2 max-w-lg">
+      <div class="inline-flex items-center space-x-1 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#E67E22] text-xs font-bold uppercase tracking-wider">
+        <i class="w-3 h-3 mr-1" data-lucide="camera"></i> Active Camera Verification Mode
+      </div>
+      <h2 class="text-3xl font-extrabold text-[#1E3A5F]">Optical Integrity Scanner</h2>
+      <p class="text-xs text-stone-500 leading-relaxed" id="scanner-sub-title">
+        Scan the secure QR passport tag attached to your handloom. The application will authenticate the GI number and load the weaver's story from our distributed ledger.
+      </p>
+    </div>
+
+    <!-- Scanner Viewport Mockup (MD3 Style) -->
+    <div class="w-full max-w-md bg-white rounded-3xl p-6 md-shadow-3 border border-stone-150 flex flex-col items-center justify-center relative">
+      <div class="scanner-container w-full h-80 bg-stone-900 border-4 border-[#1E3A5F] rounded-2xl flex flex-col items-center justify-center relative shadow-inner overflow-hidden">
+        
+        <!-- Live scanning guide corner markings -->
+        <div class="absolute top-4 left-4 w-6 h-6 border-t-4 border-l-4 border-[#E67E22]"></div>
+        <div class="absolute top-4 right-4 w-6 h-6 border-t-4 border-r-4 border-[#E67E22]"></div>
+        <div class="absolute bottom-4 left-4 w-6 h-6 border-b-4 border-l-4 border-[#E67E22]"></div>
+        <div class="absolute bottom-4 right-4 w-6 h-6 border-b-4 border-r-4 border-[#E67E22]"></div>
+
+        <!-- Center Target Box representing QR code -->
+        <div class="w-40 h-40 border-2 border-dashed border-white/40 flex items-center justify-center relative z-10 rounded-xl bg-white/5 backdrop-blur-[1px]">
+          <!-- Simple QR SVG -->
+          <svg class="w-24 h-24 text-white opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="6" height="6" rx="1" />
+            <rect x="16" y="2" width="6" height="6" rx="1" />
+            <rect x="2" y="16" width="6" height="6" rx="1" />
+            <rect x="16" y="16" width="6" height="6" rx="1" />
+            <path d="M10 2h4M10 6h4M14 10h4M2 10h4M2 14h4M10 14h4M10 18h4" />
+          </svg>
+        </div>
+
+        <!-- Camera overlay status dynamically written by app.js -->
+        <div id="scanner-overlay-status" class="pointer-events-none"></div>
+
+        <span class="absolute bottom-4 text-[10px] text-stone-400 font-mono tracking-widest uppercase">ALIGN SECURE QR PATTERN</span>
+      </div>
+
+      <!-- Action Button -->
+      <button id="initiate-scan-btn" class="w-full mt-6 py-4 bg-[#E67E22] hover:bg-[#d35400] text-white rounded-full font-bold text-sm tracking-wide transition-all md-shadow-2 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center space-x-2">
+        <i class="w-5 h-5" data-lucide="scan"></i>
+        <span>Scan Simulated Label</span>
+      </button>
+    </div>
+
+    <!-- Technical Guidelines -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-md w-full text-xs text-stone-500">
+      <div class="bg-white/60 p-3.5 rounded-2xl border border-stone-200/50 flex space-x-3">
+        <i class="w-4 h-4 text-[#2E8B57] shrink-0" data-lucide="sun"></i>
+        <p>Ensure good lighting over the product label for correct sensory calibration.</p>
+      </div>
+      <div class="bg-white/60 p-3.5 rounded-2xl border border-stone-200/50 flex space-x-3">
+        <i class="w-4 h-4 text-[#2E8B57] shrink-0" data-lucide="shield-check"></i>
+        <p>Optical tags are layered with high-security micro-threads that verify origin.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-500 py-6 text-center text-xs border-t border-stone-800 mt-12">
+    <p>&copy; 2026 LoomLink Hackathon Prototype. Secured using Polygon Proof-of-Heritage guidelines.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

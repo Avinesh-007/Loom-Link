@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoomLink – Authentic Indian Handlooms Catalog</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-cream min-h-screen flex flex-col justify-between">
+  <div id="products-page-indicator" class="hidden"></div>
+  <div class="handloom-pattern"></div>
+
+  <!-- Header -->
+  <header class="bg-[#1E3A5F] text-white sticky top-0 z-50 md-shadow-2" id="global-header"></header>
+
+  <!-- Products Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10 space-y-8">
+    
+    <!-- Title & Top Actions -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-4">
+      <div>
+        <h2 class="text-3xl font-extrabold text-[#1E3A5F] tracking-tight">The Heritage Registry</h2>
+        <p class="text-xs text-stone-500 mt-1">Explore authentic traditional masterworks with anchored geographic and weaver credentials.</p>
+      </div>
+      <a href="register.html" class="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#E67E22] hover:bg-[#d35400] text-white rounded-full text-xs font-bold md-shadow-1 hover:scale-105 transition-all w-fit">
+        <i class="w-4 h-4" data-lucide="plus-circle"></i>
+        <span>Register New Handloom</span>
+      </a>
+    </div>
+
+    <!-- Dynamic Filters & Search Block (MD3-Style) -->
+    <div class="bg-white p-5 rounded-3xl md-shadow-1 border border-stone-150 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+      
+      <!-- Search Input (6 Cols) -->
+      <div class="md:col-span-6 relative">
+        <i class="w-4 h-4 text-stone-400 absolute left-4 top-3.5" data-lucide="search"></i>
+        <input type="text" id="catalog-search" placeholder="Search by name, weave style, or artisan name..." class="w-full pl-11 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-xs font-medium focus:outline-none focus:border-[#E67E22] transition-colors">
+      </div>
+
+      <!-- State / Region Filter (3 Cols) -->
+      <div class="md:col-span-3">
+        <select id="filter-region" class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-xs font-medium focus:outline-none focus:border-[#E67E22] transition-colors appearance-none cursor-pointer">
+          <option value="">All Regions / States</option>
+          <!-- Dynamic options loaded by app.js -->
+        </select>
+      </div>
+
+      <!-- Weave Technique Filter (3 Cols) -->
+      <div class="md:col-span-3">
+        <select id="filter-weave" class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-xs font-medium focus:outline-none focus:border-[#E67E22] transition-colors appearance-none cursor-pointer">
+          <option value="">All Weave Styles</option>
+          <!-- Dynamic options loaded by app.js -->
+        </select>
+      </div>
+
+    </div>
+
+    <!-- Catalog Grid Container -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="catalog-grid">
+      <!-- Loading placeholders -->
+      <div class="shimmer-bg h-80 rounded-3xl"></div>
+      <div class="shimmer-bg h-80 rounded-3xl"></div>
+      <div class="shimmer-bg h-80 rounded-3xl"></div>
+      <div class="shimmer-bg h-80 rounded-3xl"></div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-500 py-6 text-center text-xs border-t border-stone-800 mt-12">
+    <p>&copy; 2026 LoomLink Hackathon Prototype. Secured using Polygon Proof-of-Heritage guidelines.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

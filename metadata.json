@@ -1,0 +1,6 @@
+{
+  "name": "LoomLink",
+  "description": "Digital Product Passport for Authentic Indian Handlooms. Connecting weavers to buyers with transparency, authenticity tracing, and heritage storytelling.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
